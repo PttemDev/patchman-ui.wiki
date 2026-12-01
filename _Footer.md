@@ -1,0 +1,1 @@
+Questions? / Sorular? [Join us on Slack](https://join.slack.com/t/patchman-workspace/shared_invite/zt-4hjqey19u-~AxNN3qSh51RbOsedKTwdw) · [Report a bug / Hata bildir](https://github.com/PttemDev/patchman-ui/issues) · Security issues / Güvenlik açıkları: [SECURITY.md](https://github.com/PttemDev/patchman-ui/blob/master/SECURITY.md)
