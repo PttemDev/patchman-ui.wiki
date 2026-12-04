@@ -44,6 +44,19 @@ A token's value is shown **once**, right after you create it; the server keeps o
 - Tools work only with the connections you can access, by your role. Writes need the right grant, and some need a read-write connection.
 - Secrets are masked in tool replies.
 
+## Running saved requests
+
+`run_saved_request` sends a saved request the way the **Send** button does, with an environment's `{{variables}}`, path params, auth and body (1.82.0 and later).
+
+- Secret values are used only when the collection or the environment has **Show secret values to AI agents** turned on; otherwise the run is refused and says which setting to turn on. Viewers of an environment never get its secret variables, and secret values come back as `***`.
+- Pre-request and test scripts, the cookie jar, and digest, AWS, Hawk and NTLM auth are not supported there; such a request is refused rather than sent without auth.
+
+`send_http_request` can send forms, including files, as multipart. A form's file field can also point at a file on your computer (`filePath`):
+
+- Only the desktop app reads such a path, when the request is sent. A hosted server refuses it; attach the file instead.
+- Hidden files and folders (`~/.ssh`, `.env` …), `~/Library` / `AppData`, and key or certificate files (`id_rsa`, `.pem`, `.key`, `.p12` …) are never read. Files are limited to 25 MB.
+- The request editor marks such a field with a **local path** tag.
+
 ## Agent Memory and Brain
 
 - `remember` saves one fact per card (a decision, a root cause, a convention); `recall` finds cards again, ranked for the project the agent works in.

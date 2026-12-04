@@ -44,6 +44,19 @@ Token'ın değeri oluşturduğunuz anda **bir kez** gösterilir; sunucu yalnız 
 - Araçlar yalnız rolünüzle erişebildiğiniz bağlantılarla çalışır. Yazma işlemleri uygun yetki ister; bazıları okuma-yazma bağlantısı da ister.
 - Araç cevaplarında gizli değerler maskelenir.
 
+## Kayıtlı istekleri çalıştırma
+
+`run_saved_request`, kayıtlı bir isteği **Gönder** düğmesi gibi gönderir: ortamın `{{değişkenleri}}`, path parametreleri, kimlik doğrulama ve gövdeyle (1.82.0 ve sonrası).
+
+- Gizli değerler yalnız koleksiyonda ya da ortamda **Gizli değerleri AI agent'lara göster** açıksa kullanılır; kapalıysa çalıştırma reddedilir ve hangi ayarın açılacağı söylenir. Bir ortamı yalnız görüntüleyenler onun gizli değişkenlerini hiç almaz; gizli değerler cevapta `***` olarak döner.
+- Pre-request ve test script'leri, çerez kavanozu (cookie jar) ve digest, AWS, Hawk, NTLM kimlik doğrulaması burada desteklenmez; böyle bir istek kimlik doğrulamasız gönderilmek yerine reddedilir.
+
+`send_http_request` dosyalar dahil formları multipart olarak gönderebilir. Bir formun dosya alanı bilgisayarınızdaki bir dosyayı da gösterebilir (`filePath`):
+
+- Bu yolu yalnız masaüstü uygulaması, istek gönderilirken okur. Barındırılan sunucu reddeder; o durumda dosyayı ekleyin.
+- Gizli dosya ve klasörler (`~/.ssh`, `.env` …), `~/Library` / `AppData` ve anahtar ya da sertifika dosyaları (`id_rsa`, `.pem`, `.key`, `.p12` …) asla okunmaz. Dosya en fazla 25 MB olabilir.
+- İstek düzenleyicisi böyle bir alanı **yerel yol** etiketiyle gösterir.
+
 ## Ajan Hafızası ve Brain
 
 - `remember` her karta bir bilgi kaydeder (bir karar, bir kök neden, bir kural); `recall` kartları yeniden bulur ve ajanın çalıştığı projeye göre sıralar.
