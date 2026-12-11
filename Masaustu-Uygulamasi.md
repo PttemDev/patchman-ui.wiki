@@ -23,7 +23,7 @@ Windows ve Linux'ta (önizleme build'leri) henüz uygulama kilidi ve ek doğrula
 
 - **Terminal:** birden fazla oturum, sekmeler, ayrılabilen pencereler, komut geçmişi ve sık kullanılan komutlar kütüphanesi. macOS'ta açarken Touch ID ya da hesap şifrenizi ister.
 - **Claude Code terminali** ve AI ajanları için yerel bir MCP sunucusu ([AI ajanları (MCP)](AI-Ajanlari-MCP)).
-- **Menü çubuğu ve bildirimler:** CR + QA Gelen kutusu sayısı ve bekleyen güncelleme menü çubuğunda ve Dock'ta görünür.
+- **Menü çubuğu ve bildirimler:** CR + QA Gelen kutusu sayısı ve bekleyen güncelleme menü çubuğunda ve Dock'ta görünür. Pencere menü çubuğuna kapatılmışken de sayı ve Inbox bildirimleri güncellenmeye devam eder (1.84.0+, macOS 14 ve sonrası).
 - **Gece çalışması** (macOS): CR + QA inceleme kuyruğu için AI ajanınızın isteğe bağlı zamanlanmış çalışması ([CR + QA Hub](CR-QA-Hub-TR)).
 - **Eklentiler:** sandbox içinde çalışan WebAssembly eklentileri. Eklenti geliştiriciler, imzasız bir eklentiyi bir oturumluğuna bir klasörden yüklemek için uygulamayı geliştirici modunda yeniden başlatabilir (Touch ID gerekir).
 - GitHub sürümlerinden **güncellemeler** ([Güncellemeler](Guncellemeler)).

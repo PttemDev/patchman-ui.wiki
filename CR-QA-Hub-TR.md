@@ -23,6 +23,9 @@ CR + QA Hub kod incelemeyi ve QA'yı bir araya getirir: merge request'ler, Jira 
 - Bulguları insanlar onaylar, düzenler ya da reddeder; onaylananları kendi adlarıyla GitLab / GitHub'a, diff üzerinde satır yorumu olarak gönderir.
 - **Turlar:** her push bir turdur. Ajan, hâlâ açık her bulgu için bir karar verir (düzeldi, düzelmedi, kısmen, artık geçerli değil) ve yalnız değişen kısmı inceler. Rebase sonrası MR'ın tamamını yeniden okur. Karar verilmemiş ciddi bulgular yeni tura taşınır.
 - **Ajanımla çalıştır** (masaüstü), Claude Code'u istemle birlikte MR panelinin içinde başlatır.
+- **Cevaplar ve kararlar** (1.84.0+): MR'da PatchMan bulgularına yazılan cevaplar panelde ve Inbox'ınızda görünür; ajan bu cevapları kodla karşılaştırarak kontrol eder. Her bulguya kendiniz de karar verebilirsiniz: MR'daki thread'i çözün ya da cevap yazın. MR sahibi açık thread'lerin hepsini cevapladığında sıra inceleyene geçer.
+- **Tekrar kontrol et**, düzeltme kontrolünü yeniden çalıştırır; yeni kararlar eklenir, öncekiler görünür kalır.
+- **Bitir — düzeltilecek yok** (1.83.0+), gönderilecek bulgu olmayan bir incelemeyi kapatır; isterseniz MR'a "sorun bulunmadı" notu da bırakır. MR yeni commit gelene kadar Inbox'ınızdan çıkar.
 
 ## AI kuralları ve skill'ler
 

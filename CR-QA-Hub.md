@@ -23,6 +23,9 @@ The CR + QA Hub brings code review and QA together: merge requests, Jira issues,
 - People approve, edit or reject findings and post the approved ones to GitLab / GitHub under their own name, inline on the diff.
 - **Rounds:** every push is a round. The agent gives a verdict (fixed, not fixed, partly, no longer applies) on every finding still open and reviews only what changed. After a rebase it reads the whole MR again. Undecided serious findings are carried into the new round.
 - **Run with my agent** (desktop) starts Claude Code with the prompt, inside the MR panel.
+- **Replies and decisions** (1.84.0+): replies to PatchMan's findings on the MR show up in the panel and in your Inbox, and the agent checks them against the code. You can decide each finding yourself: resolve its thread on the MR or reply on it. When the author has answered every open thread, it is the reviewer's turn.
+- **Re-check** runs a fix check again; the new verdicts are merged in and the earlier one stays visible.
+- **Finish — nothing to fix** (1.83.0+) closes a review with no findings to post, optionally with a "no issues found" note on the MR. The MR leaves your Inbox until it gets a new commit.
 
 ## AI rules and skills
 

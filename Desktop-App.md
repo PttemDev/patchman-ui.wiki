@@ -23,7 +23,7 @@ On Windows and Linux (preview builds) there is no app lock or step-up check yet,
 
 - **Terminal:** several sessions, tabs, detachable windows, shell history and a library of common commands. On macOS opening it asks for Touch ID or your account password.
 - **Claude Code terminal** and a local MCP server for AI agents (see [AI agents (MCP)](AI-Agents-MCP)).
-- **Menu-bar tray and notifications:** the CR + QA Inbox count and a pending update show in the menu bar and Dock.
+- **Menu-bar tray and notifications:** the CR + QA Inbox count and a pending update show in the menu bar and Dock. The count and Inbox notifications keep updating while the window is closed to the menu bar (1.84.0+, macOS 14 or later).
 - **Night run** (macOS): an optional scheduled run of your AI agent for the CR + QA review queue (see [CR + QA Hub](CR-QA-Hub)).
 - **Plugins:** WebAssembly plugins in a sandbox. Plugin authors can restart the app in developer mode (Touch ID required) to load an unsigned plugin from a folder for one session.
 - **Updates** from GitHub Releases (see [Updates](Updates)).

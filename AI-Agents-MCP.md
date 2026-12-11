@@ -15,6 +15,10 @@ PatchMan is a [Model Context Protocol](https://modelcontextprotocol.io) server w
 
 Both can be added at the same time. **Settings → MCP** shows the ready-to-paste config for each.
 
+**Lean tool mode** (1.83.0+): a client can load 8 core tools and find the rest with `find_tools`, then run them with `call_tool`. The first load drops from about 30K to about 4K tokens. Turn it on per client with the switch in **Settings → MCP**, with `?tools=lean` on the MCP URL, the `X-PatchMan-Tools: lean` header, or `--lean` on `patchman-local`. Scopes and confirmations work the same as for a direct call.
+
+**Compact data replies** (1.83.0+): database rows, Elasticsearch hits, Kafka and Pub/Sub messages, Cloud Logging entries and NRQL rows come back compact: long values are cut, repeated log messages are grouped, and the reply says what was left out and the exact call that returns the rest. Pass `detail=full` for everything or `detail=summary` for counts only. `run_db_query` returns 50 rows by default.
+
 **Claude Code, remote:**
 
 ```bash

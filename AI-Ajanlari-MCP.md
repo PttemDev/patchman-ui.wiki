@@ -15,6 +15,10 @@ PatchMan, **150'den fazla araca** sahip bir [Model Context Protocol](https://mod
 
 İkisi aynı anda eklenebilir. **Ayarlar → MCP** her biri için kopyalanmaya hazır ayarı gösterir.
 
+**Yalın araç modu** (1.83.0+): istemci 8 temel aracı yükleyip kalanları `find_tools` ile bulur ve `call_tool` ile çalıştırır. İlk yükleme yaklaşık 30K token'dan 4K'ya iner. İstemci başına **Ayarlar → MCP**'deki anahtarla, MCP adresine `?tools=lean` ekleyerek, `X-PatchMan-Tools: lean` header'ıyla ya da `patchman-local` için `--lean` ile açılır. Yetki kapsamları ve onaylar doğrudan çağrıdaki gibi çalışır.
+
+**Kısa veri cevapları** (1.83.0+): veritabanı satırları, Elasticsearch sonuçları, Kafka ve Pub/Sub mesajları, Cloud Logging kayıtları ve NRQL satırları kısaltılmış gelir: uzun değerler kesilir, tekrarlanan log mesajları gruplanır ve cevap neyin dışarıda kaldığını ve geri kalanını getiren çağrıyı söyler. Hepsi için `detail=full`, yalnız sayılar için `detail=summary` verin. `run_db_query` varsayılan olarak 50 satır döndürür.
+
 **Claude Code, uzak:**
 
 ```bash
